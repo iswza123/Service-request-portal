@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Request Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-box">AF</span>
+      <div>
+        <strong>AppForms</strong>
+        <small>Training Portal</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#" class="active"><span class="ico">+</span> New request</a>
+      <a href="#"><span class="ico">#</span> My requests</a>
+      <a href="#"><span class="ico">&#10003;</span> Approval queue</a>
+      <a href="#"><span class="ico">&#9636;</span> Reports</a>
+    </nav>
+
+    <div class="env-box">
+      <span class="dot"></span>
+      <div>
+        <strong>Training environment</strong>
+        <small>Fictional data only</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="content">
+
+    <header class="topbar">
+      <div>
+        <small class="eyebrow">EMPLOYEE SERVICES</small>
+        <h2>Service Request Portal</h2>
+      </div>
+      <div class="user">
+        <span class="avatar">MR</span>
+        <div>
+          <strong>Fathima wafa</strong>
+          <small>Requester</small>
+        </div>
+      </div>
+    </header>
+
+    <p class="breadcrumb">Home / Requests / New request</p>
+
+    <div class="page-title">
+      <div>
+        <h1>Create a service request</h1>
+        <p>Describe the issue. The form calculates a suggested priority and target date before submission.</p>
+      </div>
+      <span class="badge-mockup">TRAINING MOCKUP</span>
+    </div>
+
+    <ol class="stepper">
+      <li class="step active"><span class="circle">1</span> Request details</li>
+      <li class="step"><span class="circle">2</span> Review</li>
+      <li class="step"><span class="circle">3</span> Confirmation</li>
+    </ol>
+
+    <!-- ========== FORM + PREVIEW ========== -->
+    <div class="layout">
+
+      <form class="card form-card" novalidate>
+        <div class="form-top">
+          <div>
+            <small class="step-label">STEP 1 OF 3</small>
+            <h2>Request details</h2>
+          </div>
+          <small class="req-note"><span class="star">*</span> Required fields</small>
+        </div>
+
+        <!-- Error / success summary box -->
+        <div id="summary" class="summary" role="alert" hidden></div>
+
+        <label for="title">Request title <span class="star">*</span></label>
+        <input type="text" id="title" placeholder="Example: Damaged laptop screen">
+        <small class="hint">Use a short summary that another person can understand.</small>
+
+        <label for="desc">Description <span class="star">*</span></label>
+        <textarea id="desc" rows="5" maxlength="2000" placeholder="Explain what happened, when it started, and how work is affected."></textarea>
+        <div class="hint-row">
+          <small class="hint">User-entered text is rendered safely in the preview.</small>
+          <small class="hint" id="count">0 / 2000</small>
+        </div>
+
+        <!-- Category + Asset tag -->
+        <div class="row">
+          <div>
+            <label for="category">Category <span class="star">*</span></label>
+            <select id="category">
+              <option value="">Select a category</option>
+              <option>Hardware</option>
+              <option>Software</option>
+              <option>Access and permissions</option>
+            </select>
+          </div>
+          <div>
+            <label for="asset">Asset tag</label>
+            <input type="text" id="asset" placeholder="Example: LAP-1188">
+            <small class="hint">Required when the category is Hardware.</small>
+          </div>
+        </div>
+
+        <!-- Business impact + Urgency (nothing pre-selected) -->
+        <div class="row">
+          <fieldset id="impactGroup">
+            <legend>Business impact <span class="star">*</span></legend>
+            <label class="option"><input type="radio" name="impact" value="individual"> Individual affected</label>
+            <label class="option"><input type="radio" name="impact" value="team"> Team affected</label>
+            <label class="option"><input type="radio" name="impact" value="stopped"> Work stopped</label>
+          </fieldset>
+
+          <fieldset id="urgencyGroup">
+            <legend>Urgency <span class="star">*</span></legend>
+            <label class="option"><input type="radio" name="urgency" value="routine"> Routine</label>
+            <label class="option"><input type="radio" name="urgency" value="soon"> Needed soon</label>
+            <label class="option"><input type="radio" name="urgency" value="immediate"> Immediate</label>
+          </fieldset>
+        </div>
+
+        <!-- Read-only calculated fields -->
+        <div class="row">
+          <div>
+            <label for="priority">Suggested priority</label>
+            <input type="text" id="priority" value="LOW" readonly>
+          </div>
+          <div>
+            <label for="target">Target date</label>
+            <input type="text" id="target" readonly>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="actions">
+          <button type="button" class="btn-outline">Save draft</button>
+          <button type="reset" class="btn-text">Reset</button>
+          <button type="submit" class="btn-primary">Submit request</button>
+        </div>
+      </form>
+
+      <!-- Right side -->
+      <div class="side">
+        <aside class="card preview">
+          <div class="preview-head">
+            <div>
+              <small class="step-label">LIVE PREVIEW</small>
+              <h3>Request summary</h3>
+            </div>
+            <span class="badge draft">DRAFT</span>
+          </div>
+          <dl>
+            <div><dt>Title</dt><dd>Untitled request</dd></div>
+            <div><dt>Category</dt><dd>Not selected</dd></div>
+            <div><dt>Asset</dt><dd>Not provided</dd></div>
+            <div><dt>Priority</dt><dd><span class="badge low">LOW</span></dd></div>
+            <div><dt>Target date</dt><dd>-</dd></div>
+          </dl>
+          <div class="desc-box">
+            <strong>Description preview</strong>
+            <p id="descPreview">The description will appear here as safe text.</p>
+          </div>
+        </aside>
+
+        <aside class="card tips">
+          <h4><span class="qmark">?</span> Before you submit</h4>
+          <ul>
+            <li>Use fictional training data.</li>
+            <li>Do not enter passwords or access tokens.</li>
+            <li>Check the calculated priority and target date.</li>
+          </ul>
+        </aside>
+      </div>
+
+    </div>
+
+    <!-- ========== RECENT REQUESTS TABLE ========== -->
+    <section class="card records">
+      <div class="records-head">
+        <div>
+          <small class="step-label">TRAINING RECORDS</small>
+          <h3>Recent requests</h3>
+        </div>
+        <a href="#">View all requests</a>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Request</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Target date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SR-1039</strong><small>VPN access for new project</small></td>
+            <td>Access and permissions</td>
+            <td><span class="badge normal">NORMAL</span></td>
+            <td><span class="badge approved">APPROVED</span></td>
+            <td>06 Oct 2026</td>
+          </tr>
+          <tr>
+            <td><strong>SR-1036</strong><small>Design software installation</small></td>
+            <td>Software</td>
+            <td><span class="badge low">LOW</span></td>
+            <td><span class="badge progress">IN PROGRESS</span></td>
+            <td>08 Oct 2026</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
