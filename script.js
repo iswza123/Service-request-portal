@@ -19,6 +19,7 @@ const tableBody = document.querySelector(".records tbody");
 // Live preview values, in the same order as the <dd> tags
 const [pTitle, pCategory, pAsset, pPriority, pTarget] = document.querySelectorAll(".preview dd");
 
+const previewBadge = document.querySelector(".preview-head .badge");
 const DEFAULT_TEXT = "The description will appear here as safe text.";
 let nextNumber = 1040;
 
@@ -47,10 +48,9 @@ function calculate() {
   const total = impactScore + urgencyScore; // 2 to 6
 
   let priority, days;
-  if (total >= 6)       { priority = "CRITICAL"; days = 1; }
-  else if (total === 5) { priority = "HIGH";     days = 2; }
-  else if (total === 4) { priority = "NORMAL";   days = 3; }
-  else                  { priority = "LOW";      days = 5; }
+  if (total >= 5)       { priority = "HIGH";   days = 1; }
+  else if (total >= 3)  { priority = "NORMAL"; days = 3; }
+  else                  { priority = "LOW";    days = 5; }
 
   const date = new Date();
   date.setDate(date.getDate() + days);
@@ -64,6 +64,8 @@ function updatePreview() {
   priorityEl.value = priority;
   targetEl.value = toISO(date);
   countEl.textContent = descEl.value.length + " / 2000";
+  previewBadge.textContent = "DRAFT";
+  previewBadge.className = "badge draft";
 
   // textContent keeps typed text safe (never run as HTML)
   pTitle.textContent = titleEl.value.trim() || "Untitled request";
@@ -118,7 +120,9 @@ function addRow() {
 
   const first = document.createElement("td");
   const strong = document.createElement("strong");
-  strong.textContent = "SR-" + nextNumber++;
+  const id = "SR-" + nextNumber++;
+  const statusText = priority === "HIGH" ? "PENDING APPROVAL" : "SUBMITTED";
+  strong.textContent = id;
   const small = document.createElement("small");
   small.textContent = titleEl.value.trim();
   first.append(strong, small);
@@ -135,7 +139,7 @@ function addRow() {
   const status = document.createElement("td");
   const statusBadge = document.createElement("span");
   statusBadge.className = "badge progress";
-  statusBadge.textContent = "SUBMITTED";
+  statusBadge.textContent = statusText;
   status.appendChild(statusBadge);
 
   const target = document.createElement("td");
@@ -143,6 +147,21 @@ function addRow() {
 
   tr.append(first, cat, prio, status, target);
   tableBody.prepend(tr);
+  return { id, status: statusText };
+}
+
+// Small pop-up message at the bottom right (like the trainer's version)
+function showToast(message) {
+  const old = document.getElementById("toast");
+  if (old) old.remove();
+  const toast = document.createElement("div");
+  toast.id = "toast";
+  toast.textContent = message;
+  toast.style.cssText =
+    "position:fixed;right:24px;bottom:24px;background:#0f2f3a;color:#fff;" +
+    "padding:14px 20px;border-radius:8px;font-weight:600;z-index:10;";
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
 }
 
 // ---- 7. Events ----
@@ -156,14 +175,11 @@ form.addEventListener("input", (e) => {
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!validate()) return;
-  addRow();
-  form.reset();
-  setTimeout(() => {
-    updatePreview();
-    summaryEl.textContent = "Request submitted successfully.";
-    summaryEl.classList.add("ok");
-    summaryEl.hidden = false;
-  }, 0);
+  const result = addRow();
+  // The preview badge changes from DRAFT to the request status
+  previewBadge.textContent = result.status;
+  previewBadge.className = "badge progress";
+  showToast("Request " + result.id + " created successfully.");
 });
 
 // type="reset" clears the fields, so refresh the preview afterwards
